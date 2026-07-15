@@ -126,7 +126,6 @@ async function runGate() {
     statusText.textContent = t("status_done", "Done!");
     const cakeRes = await fetch(`${API_BASE}/api/cake?token=${verifyData.cake_token}`);
     const cakeData = await cakeRes.json();
-    ovenWindow.hidden = true;
     bakedCake.hidden = false;
     resultBox.hidden = false;
     resultBox.textContent = `${cakeData.cake_emoji} ${t("result_success", "Here's your cake.")}`;

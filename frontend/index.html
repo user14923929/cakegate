@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CakeGate</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,14 +21,14 @@
     <section id="oven" class="oven">
       <div class="oven-window">
         <div id="cake-progress" class="cake-progress"></div>
-      </div>
 
-      <!-- The actual finished cake, hidden until verification succeeds -->
-      <div id="baked-cake" class="baked-cake" hidden>
-        <div class="candles" aria-hidden="true">🕯️🕯️🕯️</div>
-        <div class="tier tier-top"></div>
-        <div class="tier tier-bottom"></div>
-        <div class="cherries" aria-hidden="true">🍒 🍒 🍒</div>
+        <!-- The actual finished cake, hidden until verification succeeds -->
+        <div id="baked-cake" class="baked-cake" hidden>
+          <div class="candles" aria-hidden="true">🕯️🕯️🕯️</div>
+          <div class="tier tier-top"></div>
+          <div class="tier tier-bottom"></div>
+          <div class="cherries" aria-hidden="true">🍒 🍒 🍒</div>
+        </div>
       </div>
 
       <p id="status-text" data-i18n="status_idle">Press the button to start baking.</p>
