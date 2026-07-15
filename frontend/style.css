@@ -1,0 +1,229 @@
+:root {
+  --crust: #f2e2c9;
+  --frosting: #ffb5c2;
+  --chocolate: #5b3a29;
+  --accent: #d97b46;
+  --bg: #fff8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--chocolate);
+}
+
+.gate {
+  width: min(420px, 92vw);
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(91, 58, 41, 0.12);
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: #8a6a52;
+  font-size: 0.95rem;
+}
+
+#lang-select {
+  border: 1px solid var(--crust);
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: var(--bg);
+  color: var(--chocolate);
+}
+
+.oven {
+  margin: 20px 0;
+}
+
+.oven-window {
+  height: 140px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #3a2b22, #1f1712);
+  position: relative;
+  overflow: hidden;
+  border: 6px solid var(--chocolate);
+}
+
+.cake-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--frosting), var(--crust));
+  transition: height 0.4s ease;
+}
+
+#status-text {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #8a6a52;
+}
+
+/* --- The actual baked cake, shown on success --- */
+
+.baked-cake {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  animation: cake-reveal 0.5s ease;
+}
+
+.candles {
+  font-size: 1.1rem;
+  letter-spacing: 6px;
+  margin-bottom: -6px;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 120, 0.8));
+  animation: flicker 1.6s ease-in-out infinite;
+}
+
+.tier {
+  position: relative;
+  border-radius: 10px 10px 6px 6px;
+}
+
+.tier-top {
+  width: 150px;
+  height: 42px;
+  background: var(--frosting);
+  z-index: 2;
+}
+
+/* Drip effect: scalloped frosting hanging off the top tier */
+.tier-top::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 16px;
+  background-image: repeating-radial-gradient(
+    circle at 10px 0,
+    var(--frosting) 0 6px,
+    transparent 7px 18px
+  );
+  background-size: 20px 16px;
+}
+
+.tier-bottom {
+  width: 220px;
+  height: 58px;
+  background: var(--crust);
+  margin-top: -4px;
+  z-index: 1;
+  box-shadow: 0 3px 0 rgba(91, 58, 41, 0.15) inset;
+}
+
+.cherries {
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+@keyframes cake-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.oven-window {
+  position: relative;
+}
+
+/* --- Footer --- */
+
+.site-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--crust);
+  font-size: 0.78rem;
+  color: #a8886c;
+  line-height: 1.5;
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-note {
+  margin: 6px 0;
+}
+
+.footer-year {
+  margin: 4px 0 0;
+  opacity: 0.8;
+}
+
+.honeypot-wrap {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+#start-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.15s ease;
+}
+
+#start-btn:hover {
+  transform: translateY(-1px);
+}
+
+#start-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.result {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}

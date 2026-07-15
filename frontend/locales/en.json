@@ -1,0 +1,16 @@
+{
+  "title": "CakeGate",
+  "subtitle": "A cake for humans only.",
+  "start_button": "Prove you're human 🍰",
+  "status_idle": "Press the button to start baking.",
+  "status_fetching": "Preheating the oven...",
+  "status_baking": "Baking... (solving a small puzzle)",
+  "status_frosting": "Adding the frosting...",
+  "status_done": "Done!",
+  "status_failed": "The gate didn't open.",
+  "result_success": "Here's your cake.",
+  "result_failed": "Verification failed. Try again?",
+  "footer_by": "Made by",
+  "footer_source": "source code",
+  "footer_demo": "A playful demo of a modern CAPTCHA approach — proof-of-work, honeypots, and timing checks instead of squinting at distorted letters."
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CakeGate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="gate">
+    <header>
+      <h1 data-i18n="title">CakeGate</h1>
+      <p class="subtitle" data-i18n="subtitle">A cake for humans only.</p>
+      <select id="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+      </select>
+    </header>
+
+    <section id="oven" class="oven">
+      <div class="oven-window">
+        <div id="cake-progress" class="cake-progress"></div>
+      </div>
+
+      <!-- The actual finished cake, hidden until verification succeeds -->
+      <div id="baked-cake" class="baked-cake" hidden>
+        <div class="candles" aria-hidden="true">🕯️🕯️🕯️</div>
+        <div class="tier tier-top"></div>
+        <div class="tier tier-bottom"></div>
+        <div class="cherries" aria-hidden="true">🍒 🍒 🍒</div>
+      </div>
+
+      <p id="status-text" data-i18n="status_idle">Press the button to start baking.</p>
+    </section>
+
+    <!-- Honeypot: real users never see this. Bots that auto-fill forms will. -->
+    <div class="honeypot-wrap" aria-hidden="true">
+      <label id="honeypot-label" for="honeypot-input">Leave this field empty</label>
+      <input id="honeypot-input" type="text" name="honeypot" autocomplete="off" tabindex="-1" />
+    </div>
+
+    <button id="start-btn" data-i18n="start_button">Prove you're human 🍰</button>
+
+    <div id="result" class="result" hidden></div>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="footer_by">Made by</span>
+        <a href="https://github.com/user14923929" target="_blank" rel="noopener noreferrer">user14923929</a>
+        ·
+        <a href="https://github.com/user14923929/cakegate" target="_blank" rel="noopener noreferrer" data-i18n="footer_source">source code</a>
+      </p>
+      <p class="footer-note" data-i18n="footer_demo">
+        A playful demo of a modern CAPTCHA approach — proof-of-work, honeypots, and timing checks instead of squinting at distorted letters.
+      </p>
+      <p class="footer-year">© 2026–2026 user14923929</p>
+    </footer>
+  </main>
+
+  <script src="widget.js"></script>
+</body>
+</html>
